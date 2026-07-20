@@ -9,24 +9,6 @@ using TODO_Persistence.Contexts;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
-//builder.Services.AddCors(options =>
-//{
-//    options.AddDefaultPolicy(policy =>
-//    {
-//        policy
-//            .WithOrigins(
-//                "http://localhost:64308",  // React dev server
-//                "https://localhost:64308", // اگه React با HTTPS بالا بیاد
-//                "http://localhost:5175",   // API با HTTP
-//                "https://localhost:7012"   // API با HTTPS (redirect target)
-//            )
-//            .AllowAnyHeader()
-//            .AllowAnyMethod();
-//    });
-//});
-
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>

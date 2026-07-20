@@ -12,10 +12,5 @@ namespace TODO_Persistence.Contexts
 
         public DbSet<ToDoTask> Tasks { get; set; }
 
-        //protected override void OnModelCreating(ModelBuilder modelBuilder)
-        //{
-        //    base.OnModelCreating(modelBuilder);
-        //}
-
     }
 }
