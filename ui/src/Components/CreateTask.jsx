@@ -41,7 +41,7 @@ export default function CreateTask() {
                 duration: form.duration ? parseInt(form.duration) : null,
                 isDone: form.isDone,
             };
-            const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5175";
+            const API_BASE_URL = import.meta.env.VITE_API_URL !== undefined ? import.meta.env.VITE_API_URL : "";
             const res = await axios.post(`${API_BASE_URL}/api/Task/Create`, payload);
             if (res.data && res.data.isSuccess) {
                 navigate("/");

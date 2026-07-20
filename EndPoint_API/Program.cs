@@ -44,7 +44,7 @@ builder.Services.AddOpenApi();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<DataBaseContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString))
+    options.UseSqlite(connectionString)
 );
 
 builder.Services.AddScoped<IDataBaseContext, DataBaseContext>();
@@ -62,6 +62,13 @@ builder.Services.Configure<RouteOptions>(options =>
 
 var app = builder.Build();
 
+// Automatically apply database migrations on startup
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<DataBaseContext>();
+    dbContext.Database.Migrate();
+}
+
 app.UseCors();
 
 // Configure the HTTP request pipeline.
@@ -70,10 +77,12 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapFallbackToFile("index.html");
 
 app.Run();

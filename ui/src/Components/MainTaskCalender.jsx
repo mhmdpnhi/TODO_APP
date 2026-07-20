@@ -13,7 +13,7 @@ const Calendar = () => {
     const [editFields, setEditFields] = useState({});
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
-    const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5175';
+    const API_BASE_URL = import.meta.env.VITE_API_URL !== undefined ? import.meta.env.VITE_API_URL : "";
 
     useEffect(() => {
         const fetchTasks = async () => {
